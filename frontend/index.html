@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaani — Your AI Workspace</title><meta name="theme-color" content="#0e0a10">
+<link rel="stylesheet" href="./styles.css?v=16">
+</head>
+<body>
+<div id="scene" class="scene model-saturn">
+  <div class="nebula nebula-a"></div><div class="nebula nebula-b"></div>
+  <div class="stars stars-a"></div><div class="stars stars-b"></div><div class="stars stars-c"></div>
+  <div class="star-field" id="starField"></div>
+  <div class="planet-system system-a" aria-hidden="true"><div class="orbit orbit-a"></div><div class="planet planet-a"></div></div>
+  <div class="planet-system system-b" aria-hidden="true"><div class="orbit orbit-b"></div><div class="planet planet-b"></div></div>
+  <div class="planet-system system-c" aria-hidden="true"><div class="orbit orbit-c"></div><div class="planet planet-c"></div></div>
+  <div class="planet-system system-d" aria-hidden="true"><div class="orbit orbit-d"></div><div class="planet planet-d"></div></div>
+
+  <header class="topbar">
+    <button class="brand" id="brandBtn" aria-label="New Vaani chat">
+      <span class="brand-mark"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,.18)"/><path d="M11 10L23.7 36L37 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="10" r="2.4" fill="#fff"/></svg></span>
+      <span class="brand-copy"><strong>Vaani</strong><small>Your AI Workspace</small></span>
+    </button>
+    <div class="top-actions">
+      <div class="live-pill"><i></i><div><b id="liveTime">--:--:--</b><small id="liveDate">--</small></div><span id="liveWeather">Live</span></div>
+      <div class="mode-wrap"><button class="ghost-btn top-nav-btn" id="modeBtn" aria-haspopup="true" aria-expanded="false"><span class="btn-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg></span><span id="modeText">Explore</span><span class="mode-arrow" aria-hidden="true" style="margin-left:2px;">⌄</span></button><div class="popover mode-menu" id="modeMenu" role="menu"></div></div>
+      <!-- Theme Switcher Pill -->
+      <button class="ghost-btn top-nav-btn" id="themeToggleBtn" title="Toggle Theme (Cosmic Violet / Mars Red / Celestial Gold)"><span id="themeIcon">🪐</span> <span id="themeLabel">Theme</span></button>
+      <!-- Compact Seasonal Weather FX Control -->
+      <div class="fx-control-wrap" style="display:inline-flex;align-items:center;gap:4px;">
+        <button class="ghost-btn top-nav-btn" id="fxToggleBtn" title="Toggle Seasonal Weather Effects">❄️</button>
+        <select id="fxModeSelect" aria-label="Seasonal Effect Mode" style="background:rgba(255,255,255,0.06);color:#e2e8f0;border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:4px 6px;font-size:11px;cursor:pointer;">
+          <option value="auto">🌍 Auto</option>
+          <option value="winter">❄️ Winter</option>
+          <option value="summer">☀️ Summer</option>
+          <option value="rainy">🌧️ Monsoon / Rain</option>
+          <option value="autumn">🍂 Autumn</option>
+          <option value="spring">🌸 Spring</option>
+          <option value="cloudy">☁️ Cloudy</option>
+          <option value="neutral">✨ Neutral</option>
+        </select>
+      </div>
+      <button class="ghost-btn top-nav-btn" id="historyBtn" aria-label="Chat History"><span class="btn-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span>History</span></button><button class="ghost-btn top-nav-btn" id="newChatBtn" aria-label="New chat"><span class="btn-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span><span>New chat</span></button>
+      <button class="ghost-btn top-nav-btn" id="toolsBtn" aria-label="Tools"><span class="btn-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span>Tools</span></button><button class="ghost-btn top-nav-btn" id="devBtn" aria-label="Developer"><span class="btn-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m8 10 3 2-3 2"/><path d="M13 14h3"/></svg></span><span>Developer</span></button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero" id="hero">
+      <div class="hero-logo">
+        <div class="hero-v-wrap"><div class="hero-v-orbit hero-v-orbit-a"></div><div class="hero-v-orbit hero-v-orbit-b"></div>
+          <svg class="hero-v" viewBox="0 0 180 180"><defs><filter id="heroGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="90" cy="90" r="67" fill="none" stroke="rgba(255,255,255,.12)"/><circle cx="90" cy="90" r="55" fill="rgba(255,255,255,.018)" stroke="rgba(255,255,255,.18)"/><path d="M49 43L89 132L132 43" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" filter="url(#heroGlow)"/><path d="M62 44L90 105L119 44" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-linecap="round"/><circle cx="132" cy="43" r="5" fill="#fff"/><circle cx="49" cy="43" r="3.5" fill="#fff"/></svg>
+        </div><div class="hero-name">V A A N I</div><div class="hero-sub">YOUR AI WORKSPACE</div>
+      </div>
+      <div class="hero-copy"><h1 id="heroTitle">Let’s build something.</h1><p>Ask, learn, create, solve — in one calm workspace.</p></div>
+      <div class="suggestions"><button data-prompt="Good morning Vaani, give me my daily briefing and top priorities for today">🌅 My Day</button><button data-prompt="Plan a 3-day trip to Goa">✈️ Plan something</button><button data-prompt="Explain JWT in simple words">💡 Learn something</button><button data-prompt="Help me build a Python REST API">⚡ Build something</button><button data-prompt="Research useful current topics to explore">🔍 Research</button></div>
+      <div class="composer hero-composer"><div class="composer-attachments" id="heroAttachments" aria-live="polite"></div><div class="composer-row"><button class="attach-btn" id="attachBtn" aria-label="Add photos and files">＋</button><button class="voice-btn" id="voiceBtn" title="Voice input" aria-label="Voice input"><span class="mic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="12" rx="4"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></span></button><input id="promptInput" autocomplete="off" placeholder="What are you working on?"/><button class="send-btn" id="sendBtn" aria-label="Send message">↑</button></div><input type="file" id="fileInput" hidden multiple accept="image/png,image/jpeg,image/webp,image/jpg,.txt,.md,.csv,.tsv,.json,.py,.js,.ts,.jsx,.tsx,.html,.css,.java,.cpp,.c,.h,.hpp,.cs,.go,.rs,.php,.sql,.xml,.yaml,.yml,.sh,.bat,.ps1,.pdf,.docx,.xlsx,.xlsm,.xls"></div>
+      <div class="creator-signature">JITENDRA VERMA <span>—</span> THE MIND BEHIND VAANI <span class="live-dots" aria-hidden="true">...</span></div><div class="voice-status" id="voiceStatus"></div><div class="disclaimer">Vaani can make mistakes. Verify important information.</div>
+    </section>
+
+    <section class="chat-shell" id="chatShell" aria-hidden="true">
+      <div class="chat-toolbar"><span id="chatContext">General · Saturn</span><div class="toolbar-right"><span id="latencyBadge" class="latency">Ready</span><button id="focusBtn" aria-pressed="false">Focus</button><button id="exportChatBtn" title="Export conversation as Markdown" aria-label="Export conversation">Export</button><button id="stopBtn" disabled>Stop</button></div></div>
+      <div class="chat-scroll" id="chatScroll"><div class="messages" id="messages"></div></div>
+      <div class="composer chat-composer"><div class="composer-attachments" id="chatAttachments" aria-live="polite"></div><div class="composer-row"><button class="attach-btn" id="chatAttachBtn" aria-label="Add photos and files">＋</button><button class="voice-btn" id="chatVoiceBtn" aria-label="Voice input"><span class="mic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="12" rx="4"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></span></button><textarea id="chatInput" rows="1" placeholder="Continue the conversation…"></textarea><button class="send-btn" id="chatSendBtn" aria-label="Send message">↑</button></div><input type="file" id="chatFileInput" hidden multiple accept="image/png,image/jpeg,image/webp,image/jpg,.txt,.md,.csv,.tsv,.json,.py,.js,.ts,.jsx,.tsx,.html,.css,.java,.cpp,.c,.h,.hpp,.cs,.go,.rs,.php,.sql,.xml,.yaml,.yml,.sh,.bat,.ps1,.pdf,.docx,.xlsx,.xlsm,.xls"></div>
+    </section>
+  </main>
+
+
+
+  <!-- Mission Control Studio Modal -->
+  <div class="studio-modal" id="missionControlModal" aria-hidden="true" role="dialog" aria-label="Mission Control">
+    <div class="studio-dialog">
+      <div class="studio-head">
+        <div class="studio-title-wrap">
+          <span class="studio-icon-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+          <div>
+            <h3>Mission Control</h3>
+            <small>Autonomous task runner with step-level approvals</small>
+          </div>
+        </div>
+        <button class="studio-close" id="mcCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div class="studio-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div style="font-size:12px;color:#9e9fa8;">Orchestrate multi-step plans with explicit human-in-the-loop gates.</div>
+          <button class="btn-primary" id="mcNewTaskBtn" style="padding:7px 14px;font-size:12px;">＋ New Mission</button>
+        </div>
+        <div id="mcCreateForm" style="display:none;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px;margin-bottom:18px;">
+          <h4 style="margin:0 0 10px;font-size:13px;color:#fff;">Create New Task Mission</h4>
+          <input id="mcTitleInput" placeholder="Task title (e.g. Audit API Endpoints & Security Checks)" style="width:100%;margin-bottom:8px;padding:8px 12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:#fff;font-size:12.5px;">
+          <textarea id="mcDescInput" rows="2" placeholder="Description of the mission objective..." style="width:100%;margin-bottom:8px;padding:8px 12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:#fff;font-size:12px;resize:vertical;"></textarea>
+          <textarea id="mcStepsInput" rows="3" placeholder="Steps (one per line, prefix with * for approval gate, e.g.&#10;Analyze current architecture&#10;*Deploy schema migrations to database&#10;Verify system diagnostics)" style="width:100%;margin-bottom:10px;padding:8px 12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:#fff;font-size:12px;resize:vertical;"></textarea>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button class="ghost-btn" id="mcCancelCreateBtn" style="font-size:11px;">Cancel</button>
+            <button class="btn-primary" id="mcSubmitCreateBtn" style="font-size:11px;padding:7px 14px;">Launch Mission</button>
+          </div>
+        </div>
+        <div class="mc-task-list" id="mcTaskList">
+          <div class="muted">Loading mission tasks…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coding Studio Modal -->
+  <div class="studio-modal" id="codingStudioModal" aria-hidden="true" role="dialog" aria-label="Build & Coding Studio">
+    <div class="studio-dialog">
+      <div class="studio-head">
+        <div class="studio-title-wrap">
+          <span class="studio-icon-badge"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+          <div>
+            <h3>Build &amp; Coding Studio</h3>
+            <small>Sandboxed execution, AST code review, and unified diff generator</small>
+          </div>
+        </div>
+        <button class="studio-close" id="codeCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div class="studio-body">
+        <div class="code-editor-wrap">
+          <div class="code-editor-bar">
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:11.5px;color:#9e9fa8;">Language:</span>
+              <select id="codeLangSelect" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:#fff;padding:4px 8px;font-size:11.5px;">
+                <option value="python">Python 3.13</option>
+                <option value="javascript">JavaScript</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="ghost-btn" id="codeReviewBtn" style="font-size:11.5px;padding:6px 12px;">🔍 Review &amp; Lint</button>
+              <button class="ghost-btn" id="codeDiffToggleBtn" style="font-size:11.5px;padding:6px 12px;">⇄ Diff Mode</button>
+              <button class="btn-primary" id="codeRunBtn" style="font-size:11.5px;padding:6px 14px;">▶ Run Code</button>
+            </div>
+          </div>
+          <textarea id="codeEditor" class="code-textarea" spellcheck="false" placeholder="# Write Python code to execute in safe sandbox...&#10;def fibonacci(n):&#10;    a, b = 0, 1&#10;    result = []&#10;    for _ in range(n):&#10;        result.append(a)&#10;        a, b = b, a + b&#10;    return result&#10;&#10;print('Fibonacci(12):', fibonacci(12))"></textarea>
+          
+          <div id="codeDiffSection" style="display:none;margin-top:8px;">
+            <div style="font-size:11.5px;color:#9e9fa8;margin-bottom:6px;">Original Code (Compare with editor above):</div>
+            <textarea id="codeOriginalEditor" class="code-textarea" style="min-height:120px;" spellcheck="false" placeholder="# Paste original code snippet to compare..."></textarea>
+            <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+              <button class="btn-primary" id="codeComputeDiffBtn" style="font-size:11px;padding:6px 12px;">Generate Unified Diff</button>
+            </div>
+          </div>
+
+          <div style="font-size:11px;font-weight:600;color:#9e9fa8;letter-spacing:0.06em;text-transform:uppercase;margin-top:10px;">Execution Output &amp; Analysis</div>
+          <div id="codeTerminal" class="code-terminal">Ready. Click 'Run Code' to execute in the 5-second timeout sandbox.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Studio Modal -->
+  <div class="studio-modal" id="dataStudioModal" aria-hidden="true" role="dialog" aria-label="Data Studio">
+    <div class="studio-dialog">
+      <div class="studio-head">
+        <div class="studio-title-wrap">
+          <span class="studio-icon-badge"><svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span>
+          <div>
+            <h3>Data Studio</h3>
+            <small>Automated tabular profiling, column health &amp; interactive queries</small>
+          </div>
+        </div>
+        <button class="studio-close" id="dataCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div class="studio-body">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
+          <input type="file" id="dataUploadFile" accept=".csv,.tsv,.xlsx,.xls,.json" style="display:none;">
+          <button class="btn-primary" id="dataUploadBtn" style="font-size:11.5px;padding:7px 14px;">📁 Upload CSV / Excel</button>
+          <button class="ghost-btn" id="dataSampleLoadBtn" style="font-size:11.5px;padding:7px 14px;">📊 Load Sample Dataset</button>
+          <span id="dataLoadedBadge" style="font-size:11px;color:#a0a2ab;margin-left:auto;">No dataset loaded</span>
+        </div>
+
+        <div id="dataKpiContainer" class="data-kpi-grid" style="display:none;">
+          <div class="data-kpi"><b id="kpiRows">0</b><small>Rows</small></div>
+          <div class="data-kpi"><b id="kpiCols">0</b><small>Columns</small></div>
+          <div class="data-kpi"><b id="kpiMissing">0</b><small>Missing</small></div>
+          <div class="data-kpi"><b id="kpiDupes">0</b><small>Duplicates</small></div>
+        </div>
+
+        <div id="dataQueryWrap" style="display:none;margin-bottom:12px;">
+          <div style="display:flex;gap:8px;">
+            <input id="dataQueryInput" placeholder="Ask a question about this data or run an operation (e.g. describe, summary stats)..." style="flex:1;padding:8px 12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:#fff;font-size:12.5px;">
+            <button class="btn-primary" id="dataRunQueryBtn" style="font-size:11.5px;padding:8px 14px;">Analyze</button>
+          </div>
+          <div id="dataQueryResult" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="data-table-container" id="dataTableContainer">
+          <div class="muted" style="text-align:center;padding:36px;">Upload a CSV/Excel file or load the sample dataset to inspect rows, schema, and column distributions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Model Arena Modal -->
+  <div class="studio-modal" id="modelArenaModal" aria-hidden="true" role="dialog" aria-label="Model Intelligence Arena">
+    <div class="studio-dialog" style="width:min(1080px,96vw);">
+      <div class="studio-head">
+        <div class="studio-title-wrap">
+          <span class="studio-icon-badge"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+          <div>
+            <h3>Model Intelligence Arena</h3>
+            <small>Compare Saturn, Uranus, Neptune &amp; Mars side-by-side on latency and output quality</small>
+          </div>
+        </div>
+        <button class="studio-close" id="arenaCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div class="studio-body">
+        <div style="margin-bottom:14px;">
+          <textarea id="arenaPromptInput" rows="2" placeholder="Enter a prompt to test across models simultaneously (e.g. Write a fast Python algorithm to find cycles in a directed graph with complexity analysis)..." style="width:100%;padding:10px 14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:#fff;font-size:13px;resize:vertical;"></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <div style="font-size:11.5px;color:#9e9fa8;">Runs head-to-head live benchmarking across multiple providers.</div>
+            <button class="btn-primary" id="arenaRunBtn" style="font-size:12px;padding:7px 18px;">⚡ Benchmark All Models</button>
+          </div>
+        </div>
+        <div class="arena-grid" id="arenaGrid">
+          <div class="arena-card">
+            <div class="arena-card-head"><b style="color:#FACC15;">Saturn (GPT-OSS 20B)</b><small class="muted">Groq</small></div>
+            <div class="arena-card-body" id="arenaSaturnBody"><div class="muted">Waiting for benchmark run…</div></div>
+          </div>
+          <div class="arena-card">
+            <div class="arena-card-head"><b style="color:#06B6D4;">Uranus (Qwen 3.8 27B)</b><small class="muted">Groq</small></div>
+            <div class="arena-card-body" id="arenaUranusBody"><div class="muted">Waiting for benchmark run…</div></div>
+          </div>
+          <div class="arena-card">
+            <div class="arena-card-head"><b style="color:#A855F7;">Neptune (GPT-OSS 120B)</b><small class="muted">Groq</small></div>
+            <div class="arena-card-body" id="arenaNeptuneBody"><div class="muted">Waiting for benchmark run…</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vaani Private Vault Modal -->
+  <div class="studio-modal" id="privateVaultModal" aria-hidden="true" role="dialog" aria-label="Vaani Private Vault">
+    <div class="studio-dialog">
+      <div class="studio-head">
+        <div class="studio-title-wrap">
+          <span class="studio-icon-badge"><svg viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <div>
+            <h3>Vaani Private Vault</h3>
+            <small>Local zero-knowledge secure storage protected by PBKDF2 PIN encryption</small>
+          </div>
+        </div>
+        <button class="studio-close" id="vaultCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div class="studio-body">
+        <!-- Auth / Unlock State -->
+        <div id="vaultAuthContainer" class="vault-pin-pad">
+          <div style="font-size:36px;margin-bottom:8px;">🔒</div>
+          <h4 id="vaultAuthTitle" style="margin:0 0 6px;color:#fff;font-size:16px;">Unlock Private Vault</h4>
+          <p id="vaultAuthSub" style="font-size:12px;color:#9e9fa8;margin:0 0 16px;">Enter your 6-digit security PIN to access encrypted workspace credentials and notes.</p>
+          
+          <div id="vaultAuthError" style="display:none;margin-bottom:12px;padding:8px 12px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);border-radius:8px;color:#fca5a5;font-size:12px;"></div>
+
+          <input type="password" id="vaultPinInput" class="vault-pin-input" maxlength="6" placeholder="••••••">
+          <div>
+            <button class="btn-primary" id="vaultUnlockBtn" style="padding:8px 24px;font-size:13px;">Unlock Vault</button>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="button" id="vaultResetPromptBtn" style="background:none;border:none;color:#a5b4fc;font-size:11.5px;cursor:pointer;text-decoration:underline;">Forgot or need to reset your PIN?</button>
+          </div>
+          
+          <!-- PIN Reset Box -->
+          <div id="vaultResetContainer" style="display:none;margin-top:16px;padding:12px;background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.15);border-radius:10px;">
+            <div style="font-size:12px;color:#fcd34d;font-weight:600;margin-bottom:6px;">Reset Master Vault PIN</div>
+            <p style="font-size:11px;color:#94a3b8;margin:0 0 8px;">Enter a new 4-8 digit numeric PIN to re-initialize your zero-knowledge vault:</p>
+            <div style="display:flex;gap:8px;justify-content:center;">
+              <input type="password" id="vaultNewPinInput" maxlength="8" placeholder="New PIN" style="width:120px;padding:6px 10px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.2);border-radius:6px;color:#fff;font-size:13px;text-align:center;">
+              <button class="btn-primary" id="vaultConfirmResetBtn" style="padding:6px 14px;font-size:12px;">Set PIN</button>
+              <button class="ghost-btn" id="vaultCancelResetBtn" style="padding:6px 10px;font-size:11px;">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unlocked Vault Content State (Classified Cybernetic Futuristic Interface) -->
+        <div id="vaultContentContainer" class="megatron-vault-hud" style="display:none;">
+          <div class="megatron-hud-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding:10px 14px;background:linear-gradient(90deg, rgba(220,38,38,0.2) 0%, rgba(17,24,39,0.8) 100%);border:1px solid #dc2626;border-radius:8px;box-shadow:0 0 15px rgba(220,38,38,0.25);">
+            <div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#ef4444;font-weight:800;letter-spacing:1.5px;">CLASSIFIED DIRECTIVE // CYBERNETIC PROTOCOL ACTIVE</div>
+              <small style="font-size:10px;color:#9ca3af;">PBKDF2 Hardware Session Active · Zero Telemetry Exposure</small>
+            </div>
+            <button class="btn-danger-cyber" id="vaultLockBtn" style="font-family:'JetBrains Mono',monospace;font-size:11px;padding:6px 12px;background:#7f1d1d;border:1px solid #ef4444;color:#fecaca;border-radius:6px;cursor:pointer;text-transform:uppercase;font-weight:700;letter-spacing:1px;">🔒 INITIATE LOCKDOWN</button>
+          </div>
+
+          <div class="megatron-hud-creator" style="background:rgba(15,23,42,0.85);border:1px solid rgba(220,38,38,0.3);border-radius:10px;padding:14px;margin-bottom:18px;position:relative;overflow:hidden;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#f87171;font-weight:700;margin-bottom:8px;letter-spacing:1px;">+ STORE TACTICAL CREDENTIAL / ENCRYPTED PAYLOAD</div>
+            <div style="display:grid;grid-template-columns:1fr 150px;gap:8px;margin-bottom:8px;">
+              <input id="vaultNewTitle" placeholder="Item Identifier (e.g. Production DB Key, API Secret)" style="padding:8px 12px;background:rgba(0,0,0,0.6);border:1px solid rgba(220,38,38,0.3);border-radius:6px;color:#f8fafc;font-size:12px;font-family:'JetBrains Mono',monospace;">
+              <select id="vaultNewCategory" style="padding:8px;background:rgba(0,0,0,0.6);border:1px solid rgba(220,38,38,0.3);border-radius:6px;color:#f8fafc;font-size:11.5px;font-family:'JetBrains Mono',monospace;">
+                <option value="secret">TACTICAL_SECRET</option>
+                <option value="note">CLASSIFIED_NOTE</option>
+                <option value="prompt">SYSTEM_OVERRIDE</option>
+              </select>
+            </div>
+            <textarea id="vaultNewContent" rows="2" placeholder="Secret payload bytes..." style="width:100%;margin-bottom:8px;padding:8px 12px;background:rgba(0,0,0,0.6);border:1px solid rgba(220,38,38,0.3);border-radius:6px;color:#f8fafc;font-size:12px;resize:vertical;font-family:'JetBrains Mono',monospace;"></textarea>
+            <div style="display:flex;justify-content:flex-end;">
+              <button class="btn-primary" id="vaultSaveItemBtn" style="background:#dc2626;border:1px solid #f87171;font-family:'JetBrains Mono',monospace;font-size:11px;padding:6px 14px;letter-spacing:1px;font-weight:700;">STORE ENCRYPTED PAYLOAD</button>
+            </div>
+          </div>
+
+          <div id="vaultItemsList">
+            <div class="muted">Loading classified payloads…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="drawer"><div class="drawer-head"><h3 id="drawerTitle">Tools</h3><button class="close-btn" id="drawerClose">×</button></div><div class="drawer-body" id="drawerBody"></div></aside>
+  <div class="command-palette" id="commandPalette"><div class="command-card"><div class="command-head"><strong>VAANI QUICK ACCESS</strong><button class="command-close" id="commandClose" aria-label="Close">×</button></div><div class="command-search"><span class="cmd-icon-wrap" style="display:inline-flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg></span><input id="commandInput" placeholder="Search Vaani…"></div><div id="commandList"></div></div></div>
+  <div class="plus-menu" id="plusMenu" aria-hidden="true"></div><div class="backdrop" id="backdrop"></div><div class="toast" id="toast"></div><div class="file-chip" id="fileChip" aria-hidden="true"></div><div class="image-lightbox" id="imageLightbox" aria-hidden="true"><button class="lightbox-close" id="imageLightboxClose" aria-label="Close image preview">×</button><img id="imageLightboxImg" alt="Expanded attachment preview"><div class="lightbox-name" id="imageLightboxName"></div></div>
+</div>
+<script src="./weather-fx.js?v=4"></script>
+<script src="./voice-mode.js?v=1"></script>
+<script src="./app.js?v=16"></script>
+</body></html>

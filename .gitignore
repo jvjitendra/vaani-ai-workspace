@@ -1,0 +1,25 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Databases & Local Data
+*.db
+backend/data/*.db
+
+# Python & Node Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend-next/.next/
+frontend-next/node_modules/
+
+# Backups & Logs
+*.bak
+*.sqlite
+*.sqlite3
+*.log
