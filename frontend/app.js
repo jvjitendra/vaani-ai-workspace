@@ -5667,11 +5667,11 @@ function openResumeViewer(){
       <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,0.1);">
         <span style="font-weight:600;font-size:14px;">Jitendra Kumar Verma — Resume.pdf</span>
         <div style="display:flex;gap:10px;align-items:center;">
-          <a href="${API_BASE}/api/owner/resume" download="Jitendra_Kumar_Verma_Resume.pdf" style="padding:6px 12px;border-radius:8px;background:var(--accent);color:#0b0a10;font-weight:600;font-size:12px;text-decoration:none;">⬇ Download PDF</a>
+          <a href="./Jitendra_Kumar_Verma_Resume.pdf" download="Jitendra_Kumar_Verma_Resume.pdf" style="padding:6px 12px;border-radius:8px;background:var(--accent);color:#0b0a10;font-weight:600;font-size:12px;text-decoration:none;">⬇ Download PDF</a>
           <button id="vrCloseBtn" style="background:none;border:none;color:#cbd5e1;font-size:22px;cursor:pointer;">×</button>
         </div>
       </div>
-      <iframe src="${API_BASE}/api/owner/resume?inline=1" style="flex:1;width:100%;border:none;background:#1e1b2e;" title="Resume Preview"></iframe>
+      <iframe src="./Jitendra_Kumar_Verma_Resume.pdf" style="flex:1;width:100%;border:none;background:#1e1b2e;" title="Resume Preview"></iframe>
     `;
     document.body.appendChild(m);
     document.getElementById("vrCloseBtn").onclick=()=>{m.style.display="none";};
