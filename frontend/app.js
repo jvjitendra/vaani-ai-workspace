@@ -1,5 +1,5 @@
 const IS_LOCAL=["127.0.0.1","localhost","0.0.0.0"].includes(location.hostname)||location.hostname.startsWith("192.168.")||location.hostname.startsWith("10.")||location.protocol==="file:";
-const API_BASE=IS_LOCAL?"http://127.0.0.1:5288":"";
+const API_BASE=IS_LOCAL?"http://127.0.0.1:5288":(location.hostname==="vaani-ai-workspace-frontend.vercel.app"?"https://vaani-ai-workspace.vercel.app":"");
 async function apiFetch(path,options={}){
   // Never hide a local backend/provider error by silently switching to the
   // deployed backend. During local development the local API is the source
